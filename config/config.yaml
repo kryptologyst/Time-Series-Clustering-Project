@@ -1,0 +1,51 @@
+# Configuration file for time series analysis project
+
+# Data generation settings
+data:
+  n_series: 60
+  length: 50
+  n_clusters: 3
+  noise_level: 0.1
+  random_seed: 42
+
+# Clustering settings
+clustering:
+  algorithms:
+    - "kmeans"
+    - "hierarchical"
+    - "dbscan"
+  metrics:
+    - "dtw"
+    - "euclidean"
+    - "softdtw"
+  max_iter: 10
+
+# Forecasting settings
+forecasting:
+  models:
+    - "arima"
+    - "prophet"
+    - "lstm"
+    - "gru"
+  forecast_horizon: 20
+  validation_split: 0.2
+
+# Anomaly detection settings
+anomaly_detection:
+  methods:
+    - "isolation_forest"
+    - "autoencoder"
+    - "statistical"
+  contamination: 0.1
+
+# Visualization settings
+visualization:
+  figure_size: [12, 8]
+  style: "seaborn-v0_8"
+  color_palette: "Set2"
+
+# Logging settings
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/time_series_analysis.log"
